@@ -1,0 +1,237 @@
+/* ============================================================
+   1. GLOBAL VARIABLES & RESET
+   ============================================================ */
+:root {
+    --kpu-red: #bb2d3b;
+    --kpu-dark: #800000;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f4f4;
+    color: #333;
+    margin: 0;
+    /* Padding di-handle per halaman aja biar fleksibel */
+}
+
+/* ============================================================
+   2. STYLE KHUSUS HALAMAN INPUT (perjadin.html - Bootstrap)
+   ============================================================ */
+/* Style judul Section (I, II, III...) */
+.form-group-title {
+    background: #f8f9fa;
+    padding: 12px 15px;
+    margin: 25px 0 15px 0;
+    border-left: 5px solid var(--kpu-red);
+    font-weight: bold;
+    color: var(--kpu-dark);
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Radio Button Group di Input Pegawai */
+.radio-group-container {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+.radio-item {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+.radio-item input[type='radio'] {
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+    accent-color: var(--kpu-red);
+}
+.radio-item label {
+    margin-bottom: 0;
+    cursor: pointer;
+}
+
+/* ============================================================
+   3. STYLE KHUSUS HALAMAN DAFTAR (daftar.html - Legacy)
+   ============================================================ */
+
+/* Header Halaman Daftar (Judul & Tombol Atas) */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px; /* Balikin margin biar gak nempel atas */
+}
+
+/* Kotak Pencarian */
+#searchInput {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+    box-sizing: border-box;
+    margin-bottom: 15px; /* Jarak ke tabel */
+}
+
+/* --- TABEL DATA (PENTING BUAT DAFTAR.HTML) --- */
+/* Kita target tag 'table' langsung karena daftar.html pake tag ini */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    font-size: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    margin-top: 10px;
+    margin-bottom: 30px;
+}
+
+th {
+    background: var(--kpu-dark);
+    color: white;
+    padding: 12px;
+    text-align: left;
+    white-space: nowrap; /* Biar header gak turun baris */
+}
+
+td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #ddd;
+    vertical-align: top;
+}
+
+tr:nth-child(even) {
+    background: #f9f9f9;
+}
+tr:hover {
+    background: #f1f1f1;
+}
+
+/* Baris Total di Daftar */
+.total-row {
+    background-color: #fff3cd !important;
+    font-weight: bold;
+    color: var(--kpu-dark);
+}
+
+/* --- TOMBOL-TOMBOL DI DAFTAR (BTN LEGACY) --- */
+/* Gunakan selector spesifik biar gak ngerusak Bootstrap di halaman lain */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px 15px;
+    text-decoration: none;
+    border-radius: 4px;
+    color: white;
+    font-weight: bold;
+    font-size: 13px;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* Warna-warni Tombol Daftar */
+.btn-back {
+    background-color: #555;
+}
+.btn-excel {
+    background-color: #198754;
+} /* Hijau */
+.btn-print {
+    background-color: #0d6efd;
+} /* Biru */
+
+/* Tombol Aksi di dalam Tabel (Kecil) */
+.btn-edit {
+    background-color: #ffc107;
+    color: #000 !important;
+    padding: 6px 10px;
+    font-size: 11px;
+    border-radius: 4px;
+    text-decoration: none;
+}
+.btn-delete {
+    background-color: #dc3545;
+    padding: 6px 10px;
+    font-size: 11px;
+    border-radius: 4px;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+/* ============================================================
+   4. ATURAN CETAK (PRINT RULES)
+   ============================================================ */
+/* Kop Surat (Hanya muncul saat print) */
+#kop-surat {
+    display: none; /* Default sembunyi di layar */
+}
+
+@media print {
+    /* Sembunyikan elemen navigasi saat print */
+    .no-print,
+    .navbar,
+    .btn,
+    footer,
+    .card-header,
+    a[href],
+    #searchInput {
+        display: none !important;
+    }
+
+    body {
+        background-color: white !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 0;
+        margin: 0;
+    }
+
+    /* Munculkan Kop Surat */
+    #kop-surat {
+        display: block !important;
+        margin-bottom: 20px;
+    }
+
+    /* Reset container biar gak error pas print */
+    .container,
+    .card,
+    .card-body {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    /* Tabel Cetak */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 10px;
+        margin-top: 0;
+    }
+    th,
+    td {
+        border: 1px solid black !important;
+        padding: 5px;
+        color: black;
+    }
+    th {
+        background-color: #eee !important;
+    }
+
+    h2,
+    h4 {
+        text-align: center;
+        color: black !important;
+        border: none !important;
+        margin: 0;
+    }
+}

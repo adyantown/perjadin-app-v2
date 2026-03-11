@@ -1,0 +1,12 @@
+node_modules/ 
+.env 
+.py 
+.jpeg 
+.txt
+.jpg
+*.py
+*.jpeg
+*.jpg
+*.sql
+*.txt
+*.db
